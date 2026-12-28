@@ -298,7 +298,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                     <div>
                         <h2 class="text-xl font-bold text-slate-900">ส่วนที่ 1(ผลสัมฤทธิ์ของงาน): 6 ข้อ (เต็ม 350)</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">ระดับ 1 = สูงสุด, ระดับ 5 = ต่ำสุด</p>
+
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" id="part1MaxBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">สูงสุดทุกข้อ</button>
@@ -313,7 +313,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                     <div>
                         <h2 class="text-xl font-bold text-slate-900">ส่วนที่ 2(สมรรถนะกำลังพล): 14 ข้อ (เต็ม 150)</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">ระดับ 1 = สูงสุด, ระดับ 5 = ต่ำสุด</p>
+
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" id="part2MaxBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">สูงสุดทุกข้อ</button>
@@ -509,43 +509,54 @@
             };
         }
 
-        function renderQuestionList(containerId, questions, selection, partIndex) {
-            const container = document.getElementById(containerId);
-            container.innerHTML = questions.map((q, qIdx) => {
-                const selectedLvl = selection[qIdx];
-                const selectedScore = q.options[selectedLvl];
-                const buttonsHtml = q.options.map((score, lvlIdx) => {
-                    const isActive = lvlIdx === selectedLvl;
-                    const activeClasses = isActive
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm ring-2 ring-slate-900/20'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
-                    return `
-                        <button type="button"
-                            data-part="${partIndex}"
-                            data-qindex="${qIdx}"
-                            data-lvl="${lvlIdx}"
-                            class="opt-btn flex-1 min-w-[52px] py-2 px-2 rounded-xl border text-center transition cursor-pointer ${activeClasses}">
-                            <div class="text-sm font-bold">${score}</div>
-                            <div class="text-[10px] opacity-75">ระดับ ${lvlIdx}</div>
-                        </button>
-                    `;
-                }).join('');
 
-                return `
-                    <div class="rounded-2xl border border-slate-200/90 p-3.5 space-y-2.5 bg-white">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-bold text-slate-800">${q.label}</span>
-                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
-                                เลือก: ${selectedScore} คะแนน (ระดับ ${selectedLvl})
-                            </span>
-                        </div>
-                        <div class="flex items-center gap-1.5 sm:gap-2">
-                            ${buttonsHtml}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
+ 
+function renderQuestionList(containerId, questions, selection, partIndex) {
+    const container = document.getElementById(containerId);
+
+    container.innerHTML = questions.map((q, qIdx) => {
+        const selectedLvl = selection[qIdx];
+        const selectedScore = q.options[selectedLvl];
+
+        // สร้างปุ่มตัวเลือกคะแนน โดยไม่แสดงหมายเลขระดับ
+        const buttonsHtml = q.options.map((score, lvlIdx) => {
+            const isActive = lvlIdx === selectedLvl;
+
+            const activeClasses = isActive
+                ? 'bg-slate-900 text-white border-slate-900 shadow-sm ring-2 ring-slate-900/20'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+
+            return `
+                <button type="button"
+                    data-part="${partIndex}"
+                    data-qindex="${qIdx}"
+                    data-lvl="${lvlIdx}"
+                    class="opt-btn flex-1 min-w-[52px] py-2 px-2 rounded-xl border text-center transition cursor-pointer ${activeClasses}">
+                    <div class="text-sm font-bold">${score}</div>
+                </button>
+            `;
+        }).join('');
+
+        return `
+            <div class="rounded-2xl border border-slate-200/90 p-3.5 space-y-2.5 bg-white">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-slate-800">
+                        ${q.label}
+                    </span>
+
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+                        เลือก: ${selectedScore} คะแนน
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    ${buttonsHtml}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
 
         function renderAll() {
             const sum1 = sumSelection(PART1_QUESTIONS, part1Selection);
