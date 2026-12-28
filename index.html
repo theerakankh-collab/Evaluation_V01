@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบคำนวณเกณฑ์คะแนนและตัดเกรด (เต็ม 500)</title>
+    <title>ระบบคำนวณเกณฑ์คะแนนและประเมินค่า (เต็ม 500)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +59,7 @@
                     <span>คะแนนเต็ม 500 (ส่วนที่ 1: 350 / ส่วนที่ 2: 150)</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-                    ระบบคำนวณเกณฑ์คะแนนและตัดเกรด
+                    ระบบคำนวณเกณฑ์คะแนนและประเมินค่า
                 </h1>
                 <p class="text-sm text-slate-600 max-w-2xl">
                     คำนวณเกณฑ์เปอร์เซ็นต์แบบ Real-time พร้อมจัดสมดุลตัวเลือกคะแนนทั้ง 20 ข้อให้อยู่ในระนาบใกล้เคียงกัน และรองรับการปรับแต่งรายข้อ
@@ -228,7 +228,7 @@
         <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
-                    <h2 class="text-xl font-bold text-slate-900">ตารางเกณฑ์ตัดเกรด (5 ระดับ)</h2>
+                    <h2 class="text-xl font-bold text-slate-900">ตารางเกณฑ์ประเมินค่า (5 ระดับ)</h2>
                     <p class="text-sm text-slate-500">คลิกที่แถวใดก็ได้เพื่อกระโดดไปยังเปอร์เซ็นต์เริ่มต้นของระดับนั้น</p>
                 </div>
             </div>
@@ -621,7 +621,7 @@
             document.getElementById('totalTargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(targetTotal)}`;
             document.getElementById('totalCompare').innerHTML = `<span>เป้า: ${targetTotal}</span><span>${total >= targetTotal ? 'ถึง/เกินเป้า' : `ขาดอีก ${targetTotal - total}`}</span>`;
 
-            // ไฮไลท์ตารางตัดเกรด
+            // ไฮไลท์ตารางประเมินค่า
             document.querySelectorAll('.grade-row').forEach((row) => {
                 row.classList.remove('bg-emerald-50', 'bg-blue-50', 'bg-amber-50', 'bg-orange-50', 'bg-rose-50', 'ring-2', 'ring-inset', 'ring-emerald-400', 'ring-blue-400', 'ring-amber-400', 'ring-orange-400', 'ring-rose-400');
             });
