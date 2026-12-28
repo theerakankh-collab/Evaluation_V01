@@ -56,7 +56,7 @@
                     <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span>คะแนนเต็ม 500 (ส่วนที่ 1: 350 / ส่วนที่ 2(สมรรถนะกำลังพล): 150)</span>
+                    <span>คะแนนเต็ม 500 ((ส่วนที่ 1(ผลสัมฤทธิ์ของงาน): 350 / ส่วนที่ 2(สมรรถนะกำลังพล): 150)</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                     ระบบคำนวณเกณฑ์คะแนนและประเมินค่า
@@ -143,7 +143,7 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
                     <span id="targetTotalPill" class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800">เป้าคำนวณรวม: 400</span>
-                    <span id="targetPart1Pill" class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800">เป้าส่วนที่ 1(ผลสัมฤทธิ์ของงาน): 280</span>
+                    <span id="targetPart1Pill" class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800">เป้าส่วนที่ 1(ผลสัมฤทธิ์ของงาน)(ผลสัมฤทธิ์ของงาน): 280</span>
                     <span id="targetPart2Pill" class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800">เป้าส่วนที่ 2(สมรรถนะกำลังพล): 120</span>
                 </div>
             </div>
@@ -154,7 +154,7 @@
             <!-- Part 1 Card -->
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 space-y-4">
                 <div class="flex items-center justify-between">
-                    <span class="text-sm font-semibold text-slate-600">ส่วนที่ 1(ผลสัมฤทธิ์ของงาน)(6 ข้อ)</span>
+                    <span class="text-sm font-semibold text-slate-600">ส่วนที่ 1(ผลสัมฤทธิ์ของงาน)(ผลสัมฤทธิ์ของงาน)(6 ข้อ)</span>
                     <span id="part1PctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">0.00%</span>
                 </div>
                 <div class="flex items-baseline gap-2">
@@ -240,7 +240,7 @@
                             <th class="py-3.5 px-4 font-semibold">ระดับเกรด</th>
                             <th class="py-3.5 px-4 font-semibold">คำอธิบาย</th>
                             <th class="py-3.5 px-4 font-semibold text-center">ช่วงเปอร์เซ็นต์</th>
-                            <th class="py-3.5 px-4 font-semibold text-center">ส่วนที่ 1(ผลสัมฤทธิ์ของงาน)(350)</th>
+                            <th class="py-3.5 px-4 font-semibold text-center">ส่วนที่ 1(ผลสัมฤทธิ์ของงาน)(ผลสัมฤทธิ์ของงาน)(350)</th>
                             <th class="py-3.5 px-4 font-semibold text-center">ส่วนที่ 2(สมรรถนะกำลังพล) (150)</th>
                             <th class="py-3.5 px-4 font-semibold text-center">รวม (500)</th>
                         </tr>
@@ -297,7 +297,7 @@
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                     <div>
-                        <h2 class="text-xl font-bold text-slate-900">ส่วนที่ 1: 6 ข้อ (เต็ม 350)</h2>
+                        <h2 class="text-xl font-bold text-slate-900">ส่วนที่ 1(ผลสัมฤทธิ์ของงาน): 6 ข้อ (เต็ม 350)</h2>
                         <p class="text-xs text-slate-500 mt-0.5">ระดับ 0 = สูงสุด, ระดับ 4 = ต่ำสุด</p>
                     </div>
                     <div class="flex items-center gap-2">
@@ -596,7 +596,7 @@
             document.getElementById('statusDesc').textContent = `${grade.desc} • คะแนนรวมปัจจุบัน ${total} คะแนน (${totalPct.toFixed(2)}%)`;
             document.getElementById('statusRuleTag').textContent = isBelow60 ? 'เพดานสูงสุด (Math.floor)' : 'เกณฑ์ขั้นต่ำ (Math.ceil)';
             document.getElementById('targetTotalPill').textContent = `เป้าคำนวณรวม: ${targetTotal}`;
-            document.getElementById('targetPart1Pill').textContent = `เป้าส่วนที่ 1: ${target1}`;
+            document.getElementById('targetPart1Pill').textContent = `เป้าส่วนที่ 1(ผลสัมฤทธิ์ของงาน): ${target1}`;
             document.getElementById('targetPart2Pill').textContent = `เป้าส่วนที่ 2(สมรรถนะกำลังพล): ${target2}`;
 
             // การ์ดสรุป 3 ใบ + ค่าหาร 5
