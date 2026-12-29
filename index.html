@@ -713,7 +713,7 @@ function renderQuestionList(containerId, questions, selection, partIndex) {
             applyBalancedForCurrentPercent();
             renderAll();
         });
-
+/*
         document.getElementById('part1MaxBtn').addEventListener('click', () => {
             part1Selection = Array(PART1_QUESTIONS.length).fill(0);
             isCustomMode = true;
@@ -745,7 +745,7 @@ function renderQuestionList(containerId, questions, selection, partIndex) {
             currentPercent = Math.round(((total / MAX_TOTAL) * 100) * 100) / 100;
             renderAll();
         });
-
+*/
         document.addEventListener('click', (e) => {
             const btn = e.target.closest('.opt-btn');
             if (!btn) return;
