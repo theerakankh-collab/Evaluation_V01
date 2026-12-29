@@ -135,7 +135,7 @@
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <h2 id="statusTitle" class="text-lg font-bold">ระดับดีมาก (80%–89.99%)</h2>
+                            <h2 id="statusTitle" class="text-lg font-bold">เกณฑ์ ดีมาก (80%–89.99%)</h2>
                             <span id="statusRuleTag" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/80 border border-current/15">เกณฑ์ขั้นต่ำ (Math.ceil)</span>
                         </div>
                         <p id="statusDesc" class="text-sm opacity-90 mt-0.5">คะแนนเป้าหมายรวม 400 จาก 500 คะแนน</p>
@@ -244,8 +244,8 @@
         <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
-                    <h2 class="text-xl font-bold text-slate-900">ตารางเกณฑ์ประเมินค่า (5 ระดับ)</h2>
-                    <p class="text-sm text-slate-500">คลิกที่แถวใดก็ได้เพื่อกระโดดไปยังเปอร์เซ็นต์เริ่มต้นของระดับนั้น</p>
+                    <h2 class="text-xl font-bold text-slate-900">ตารางเกณฑ์ประเมินค่า (5 เกณฑ์ )</h2>
+                    <p class="text-sm text-slate-500">คลิกที่แถวใดก็ได้เพื่อกระโดดไปยังเปอร์เซ็นต์เริ่มต้นของเกณฑ์ นั้น</p>
                 </div>
             </div>
 
@@ -253,7 +253,7 @@
                 <table class="w-full text-left border-collapse text-sm">
                     <thead>
                         <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
-                            <th class="py-3.5 px-4 font-semibold">ระดับเกรด</th>
+                            <th class="py-3.5 px-4 font-semibold">เกณฑ์ เกรด</th>
                             <th class="py-3.5 px-4 font-semibold">คำอธิบาย</th>
                             <th class="py-3.5 px-4 font-semibold text-center">ช่วงเปอร์เซ็นต์</th>
                             <th class="py-3.5 px-4 font-semibold text-center">ส่วนที่ 1(ผลสัมฤทธิ์ของงาน)(350)</th>
@@ -264,7 +264,7 @@
                     <tbody class="divide-y divide-slate-100">
                         <tr id="gradeRow-excellent" data-jump="90.00" class="grade-row cursor-pointer hover:bg-emerald-50/70 transition">
                             <td class="py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap">90%–100%</td>
-                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">ระดับดีเด่น</td>
+                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">เกณฑ์ ดีเด่น</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">90.00% – 100.00%</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">315 – 350</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">135 – 150</td>
@@ -272,7 +272,7 @@
                         </tr>
                         <tr id="gradeRow-verygood" data-jump="80.00" class="grade-row cursor-pointer hover:bg-blue-50/70 transition">
                             <td class="py-3.5 px-4 font-bold text-blue-700 whitespace-nowrap">80%–89.99%</td>
-                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">ระดับดีมาก</td>
+                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">เกณฑ์ ดีมาก</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">80.00% – 89.99%</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">280 – 314</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">120 – 134</td>
@@ -280,7 +280,7 @@
                         </tr>
                         <tr id="gradeRow-good" data-jump="70.00" class="grade-row cursor-pointer hover:bg-amber-50/70 transition">
                             <td class="py-3.5 px-4 font-bold text-amber-700 whitespace-nowrap">70%–79.99%</td>
-                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">ระดับดี</td>
+                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">เกณฑ์ ดี</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">70.00% – 79.99%</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">245 – 279</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">105 – 119</td>
@@ -288,7 +288,7 @@
                         </tr>
                         <tr id="gradeRow-fair" data-jump="60.00" class="grade-row cursor-pointer hover:bg-orange-50/70 transition">
                             <td class="py-3.5 px-4 font-bold text-orange-700 whitespace-nowrap">60%–69.99%</td>
-                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">ระดับพอใช้</td>
+                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">เกณฑ์ พอใช้</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">60.00% – 69.99%</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">210 – 244</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">90 – 104</td>
@@ -399,7 +399,7 @@ const PART2_QUESTIONS = [
 
         /**
          * อัลกอริทึมจัดสมดุลรายข้อ (Balanced Level Algorithm)
-         * เลือกระดับ (0..4) ให้ทุกข้อในส่วนนั้นอยู่ในระนาบใกล้เคียงกันมากที่สุด (ต่างกันไม่เกิน 1 ขั้น)
+         * เลือกเกณฑ์  (0..4) ให้ทุกข้อในส่วนนั้นอยู่ในระนาบใกล้เคียงกันมากที่สุด (ต่างกันไม่เกิน 1 ขั้น)
          */
         function computeBalancedSelection(questions, targetScore, isBelow60) {
             const n = questions.length;
@@ -494,7 +494,7 @@ const PART2_QUESTIONS = [
             if (pct >= 90) {
                 return {
                     id: 'excellent',
-                    title: 'ระดับดีเด่น (90%–100%)',
+                    title: 'เกณฑ์ ดีเด่น (90%–100%)',
                     desc: 'คะแนนช่วง 450 – 500 คะแนน',
                     bannerClass: 'bg-emerald-50 border-emerald-200 text-emerald-900',
                     iconClass: 'bg-emerald-600 text-white'
@@ -503,7 +503,7 @@ const PART2_QUESTIONS = [
             if (pct >= 80) {
                 return {
                     id: 'verygood',
-                    title: 'ระดับดีมาก (80%–89.99%)',
+                    title: 'เกณฑ์ ดีมาก (80%–89.99%)',
                     desc: 'คะแนนช่วง 400 – 449 คะแนน',
                     bannerClass: 'bg-blue-50 border-blue-200 text-blue-900',
                     iconClass: 'bg-blue-600 text-white'
@@ -512,7 +512,7 @@ const PART2_QUESTIONS = [
             if (pct >= 70) {
                 return {
                     id: 'good',
-                    title: 'ระดับดี (70%–79.99%)',
+                    title: 'เกณฑ์ ดี (70%–79.99%)',
                     desc: 'คะแนนช่วง 350 – 399 คะแนน',
                     bannerClass: 'bg-amber-50 border-amber-200 text-amber-900',
                     iconClass: 'bg-amber-500 text-white'
@@ -521,7 +521,7 @@ const PART2_QUESTIONS = [
             if (pct >= 60) {
                 return {
                     id: 'fair',
-                    title: 'ระดับพอใช้ (60%–69.99%)',
+                    title: 'เกณฑ์ พอใช้ (60%–69.99%)',
                     desc: 'คะแนนช่วง 300 – 349 คะแนน',
                     bannerClass: 'bg-orange-50 border-orange-200 text-orange-900',
                     iconClass: 'bg-orange-500 text-white'
@@ -545,7 +545,7 @@ function renderQuestionList(containerId, questions, selection, partIndex) {
         const selectedLvl = selection[qIdx];
         const selectedScore = q.options[selectedLvl];
 
-        // สร้างปุ่มตัวเลือกคะแนน โดยไม่แสดงหมายเลขระดับ
+        // สร้างปุ่มตัวเลือกคะแนน โดยไม่แสดงหมายเลขเกณฑ์ 
         const buttonsHtml = q.options.map((score, lvlIdx) => {
             const isActive = lvlIdx === selectedLvl;
 
