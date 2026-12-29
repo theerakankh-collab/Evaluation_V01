@@ -296,7 +296,7 @@
                         </tr>
                         <tr id="gradeRow-below" data-jump="59.99" class="grade-row cursor-pointer hover:bg-rose-50/70 transition">
                             <td class="py-3.5 px-4 font-bold text-rose-700 whitespace-nowrap">ต่ำกว่า 60%</td>
-                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">ต่ำกว่าเกณฑ์</td>
+                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">ต้องปรับปรุง</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">0.00% – 59.99%</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">0 – 209</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">0 – 89</td>
@@ -529,7 +529,7 @@ const PART2_QUESTIONS = [
             }
             return {
                 id: 'below',
-                title: 'ต่ำกว่าเกณฑ์ (ต่ำกว่า 60%)',
+                title: 'ต้องปรับปรุง (ต่ำกว่า 60%)',
                 desc: 'คะแนนช่วง 0 – 299 คะแนน',
                 bannerClass: 'bg-rose-50 border-rose-200 text-rose-900',
                 iconClass: 'bg-rose-600 text-white'
@@ -550,7 +550,7 @@ function renderQuestionList(containerId, questions, selection, partIndex) {
             const isActive = lvlIdx === selectedLvl;
 
             const activeClasses = isActive
-                ? 'bg-emerald-900 text-white border-emerald-900 shadow-sm ring-2 ring-emerald-900/20'
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm ring-2 ring-emerald-600/20'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
 
             return `
