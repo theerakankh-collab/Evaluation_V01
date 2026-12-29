@@ -141,12 +141,28 @@
                         <p id="statusDesc" class="text-sm opacity-90 mt-0.5">คะแนนเป้าหมายรวม 400 จาก 500 คะแนน</p>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
-                    <span id="targetTotalPill" class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800">เป้าคำนวณรวม: 400</span>
-                    <span id="targetPart1Pill" class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800">เป้าส่วนที่ 1(ผลสัมฤทธิ์ของงาน): 280</span>
-                    <span id="targetPart2Pill" class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800">เป้าส่วนที่ 2(สมรรถนะกำลังพล): 120</span>
-                </div>
-            </div>
+                
+<div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+
+    <!-- เป้าคำนวณรวม คงตำแหน่งเดิม -->
+    <span id="targetTotalPill"
+        class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800"> เป้าคำนวณรวม: 400
+    </span>
+
+    <!-- จัดเป้าส่วนที่ 1 และ 2 ให้อยู่แนวเดียวกัน -->
+    <div class="flex flex-col items-start gap-2">
+
+        <span id="targetPart1Pill"
+            class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800"> เป้าส่วนที่ 1 (ผลสัมฤทธิ์ของงาน): 280
+        </span>
+
+        <span id="targetPart2Pill"
+            class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800"> เป้าส่วนที่ 2 (สมรรถนะกำลังพล): 120
+        </span>
+
+    </div>
+</div>
+
         </section>
 
         <!-- Summary Cards (3 Cards + ÷ 5 display) -->
