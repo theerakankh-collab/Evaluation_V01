@@ -264,7 +264,7 @@
                     <tbody class="divide-y divide-slate-100">
                         <tr id="gradeRow-excellent" data-jump="90.00" class="grade-row cursor-pointer hover:bg-emerald-50/70 transition">
                             <td class="py-3.5 px-4 font-bold text-emerald-700 whitespace-nowrap">90%–100%</td>
-                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">ระดับดีเยี่ยม</td>
+                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">ระดับดีเด่น</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">90.00% – 100.00%</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">315 – 350</td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">135 – 150</td>
@@ -494,7 +494,7 @@ const PART2_QUESTIONS = [
             if (pct >= 90) {
                 return {
                     id: 'excellent',
-                    title: 'ระดับดีเยี่ยม (90%–100%)',
+                    title: 'ระดับดีเด่น (90%–100%)',
                     desc: 'คะแนนช่วง 450 – 500 คะแนน',
                     bannerClass: 'bg-emerald-50 border-emerald-200 text-emerald-900',
                     iconClass: 'bg-emerald-600 text-white'
@@ -550,7 +550,7 @@ function renderQuestionList(containerId, questions, selection, partIndex) {
             const isActive = lvlIdx === selectedLvl;
 
             const activeClasses = isActive
-                ? 'bg-slate-900 text-white border-slate-900 shadow-sm ring-2 ring-slate-900/20'
+                ? 'bg-emerald-900 text-white border-emerald-900 shadow-sm ring-2 ring-emerald-900/20'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
 
             return `
