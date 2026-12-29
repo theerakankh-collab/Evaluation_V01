@@ -614,21 +614,21 @@ function renderQuestionList(containerId, questions, selection, partIndex) {
             document.getElementById('part1Score').textContent = sum1;
             document.getElementById('part1PctBadge').textContent = `${pct1.toFixed(2)}%`;
             document.getElementById('part1Bar').style.width = `${Math.min(100, (sum1 / MAX_PART1) * 100)}%`;
-            document.getElementById('part1Div5Badge').textContent = `หาร 5: ${formatDiv5(sum1)}`;
+            document.getElementById('part1Div5Badge').textContent = `ผลสัมฤทธิ์ของงาน หาร 5: ${formatDiv5(sum1)}`;
             document.getElementById('part1TargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(target1)}`;
             document.getElementById('part1Compare').innerHTML = `<span>เป้า: ${target1}</span><span>${sum1 >= target1 ? 'ถึง/เกินเป้า' : `ขาดอีก ${target1 - sum1}`}</span>`;
 
             document.getElementById('part2Score').textContent = sum2;
             document.getElementById('part2PctBadge').textContent = `${pct2.toFixed(2)}%`;
             document.getElementById('part2Bar').style.width = `${Math.min(100, (sum2 / MAX_PART2) * 100)}%`;
-            document.getElementById('part2Div5Badge').textContent = `หาร 5: ${formatDiv5(sum2)}`;
+            document.getElementById('part2Div5Badge').textContent = `สมรรถนะกำลังพล หาร 5: ${formatDiv5(sum2)}`;
             document.getElementById('part2TargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(target2)}`;
             document.getElementById('part2Compare').innerHTML = `<span>เป้า: ${target2}</span><span>${sum2 >= target2 ? 'ถึง/เกินเป้า' : `ขาดอีก ${target2 - sum2}`}</span>`;
 
             document.getElementById('totalScore').textContent = total;
             document.getElementById('totalPctBadge').textContent = `${totalPct.toFixed(2)}%`;
             document.getElementById('totalBar').style.width = `${Math.min(100, (total / MAX_TOTAL) * 100)}%`;
-            document.getElementById('totalDiv5Badge').textContent = `หาร 5: ${formatDiv5(total)}`;
+            document.getElementById('totalDiv5Badge').textContent = `คะแนนรวม หาร 5: ${formatDiv5(total)}`;
             document.getElementById('totalTargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(targetTotal)}`;
             document.getElementById('totalCompare').innerHTML = `<span>เป้า: ${targetTotal}</span><span>${total >= targetTotal ? 'ถึง/เกินเป้า' : `ขาดอีก ${targetTotal - total}`}</span>`;
 
