@@ -514,6 +514,9 @@
                     label: 'เกณฑ์ ดีเด่น',
                     title: 'เกณฑ์ ดีเด่น (90%–100%)',
                     desc: 'คะแนนช่วง 450 – 500 คะแนน',
+                    totalRange: '450 – 500',
+                    part1Range: '315 – 350',
+                    part2Range: '135 – 150',               
                     bannerClass: 'bg-emerald-50 border-emerald-200 text-emerald-900',
                     iconClass: 'bg-emerald-600 text-white',
                     badgeClass: 'bg-emerald-500/20 text-emerald-300 border-2 border-emerald-400'
@@ -525,6 +528,9 @@
                     label: 'เกณฑ์ ดีมาก',
                     title: 'เกณฑ์ ดีมาก (80%–89.99%)',
                     desc: 'คะแนนช่วง 400 – 449 คะแนน',
+                    totalRange: '400 – 449',
+                    part1Range: '280 – 314',
+                    part2Range: '120 – 134',
                     bannerClass: 'bg-blue-50 border-blue-200 text-blue-900',
                     iconClass: 'bg-blue-600 text-white',
                     badgeClass: 'bg-blue-500/20 text-blue-300 border-2 border-blue-400'
@@ -536,6 +542,9 @@
                     label: 'เกณฑ์ ดี',
                     title: 'เกณฑ์ ดี (70%–79.99%)',
                     desc: 'คะแนนช่วง 350 – 399 คะแนน',
+                    totalRange: '350 – 399',
+                    part1Range: '245 – 279',
+                    part2Range: '105 – 119',
                     bannerClass: 'bg-amber-50 border-amber-200 text-amber-900',
                     iconClass: 'bg-amber-500 text-white',
                     badgeClass: 'bg-amber-500/20 text-amber-300 border-2 border-amber-400'
@@ -547,6 +556,9 @@
                     label: 'เกณฑ์ พอใช้',
                     title: 'เกณฑ์ พอใช้ (60%–69.99%)',
                     desc: 'คะแนนช่วง 300 – 349 คะแนน',
+                    totalRange: '300 – 349',
+                    part1Range: '210 – 244',
+                    part2Range: '90 – 104',
                     bannerClass: 'bg-orange-50 border-orange-200 text-orange-900',
                     iconClass: 'bg-orange-500 text-white',
                     badgeClass: 'bg-orange-500/20 text-orange-300 border-2 border-orange-400'
@@ -557,6 +569,9 @@
                 label: 'ต้องปรับปรุง',
                 title: 'ต้องปรับปรุง (ต่ำกว่า 60%)',
                 desc: 'คะแนนช่วง 0 – 299 คะแนน',
+                totalRange: '0 – 299',
+                part1Range: '0 – 209',
+                part2Range: '0 – 89',
                 bannerClass: 'bg-rose-50 border-rose-200 text-rose-900',
                 iconClass: 'bg-rose-600 text-white',
                 badgeClass: 'bg-rose-500/20 text-rose-300 border-2 border-rose-400'
@@ -656,10 +671,12 @@
             document.getElementById('statusTitle').textContent = grade.title;
             document.getElementById('statusDesc').textContent = `${grade.desc} • คะแนนรวมปัจจุบัน ${total} คะแนน (${totalPct.toFixed(2)}%)`;
             // document.getElementById('statusRuleTag').textContent = isBelow60 ? 'เพดานสูงสุด (Math.floor)' : 'เกณฑ์ขั้นต่ำ (Math.ceil)';
-            document.getElementById('targetTotalPill').textContent = `เป้าหมายค่าคะแนนรวม: ${targetTotal}`;
-            document.getElementById('targetPart1Pill').textContent = `ส่วนที่ 1(ผลสัมฤทธิ์ของงาน): ${target1}`;
-            document.getElementById('targetPart2Pill').textContent = `ส่วนที่ 2(สมรรถนะกำลังพล): ${target2}`;
-
+            // document.getElementById('targetTotalPill').textContent = `เป้าหมายค่าคะแนนรวม: ${targetTotal}`;
+            // document.getElementById('targetPart1Pill').textContent = `ส่วนที่ 1(ผลสัมฤทธิ์ของงาน): ${target1}`;
+            // document.getElementById('targetPart2Pill').textContent = `ส่วนที่ 2(สมรรถนะกำลังพล): ${target2}`;
+            document.getElementById('targetTotalPill').textContent = `เป้าหมายค่าคะแนนรวม: ${grade.totalRange}`;
+            document.getElementById('targetPart1Pill').textContent = `ส่วนที่ 1(ผลสัมฤทธิ์ของงาน): ${grade.part1Range}`;
+            document.getElementById('targetPart2Pill').textContent = `ส่วนที่ 2(สมรรถนะกำลังพล): ${grade.part2Range}`;
             // การ์ดสรุป 3 ใบ + ค่าหาร 5
             document.getElementById('part1Score').textContent = sum1;
             document.getElementById('part1PctBadge').textContent = `${pct1.toFixed(2)}%`;
