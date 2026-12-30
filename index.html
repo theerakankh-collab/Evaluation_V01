@@ -612,9 +612,9 @@
             document.getElementById('statusTitle').textContent = grade.title;
             document.getElementById('statusDesc').textContent = `${grade.desc} • คะแนนรวมปัจจุบัน ${total} คะแนน (${totalPct.toFixed(2)}%)`;
             document.getElementById('statusRuleTag').textContent = isBelow60 ? 'เพดานสูงสุด (Math.floor)' : 'เกณฑ์ขั้นต่ำ (Math.ceil)';
-            document.getElementById('targetTotalPill').textContent = `เป้าคำนวณรวม: ${targetTotal}`;
-            document.getElementById('targetPart1Pill').textContent = `เป้าส่วนที่ 1(ผลสัมฤทธิ์ของงาน): ${target1}`;
-            document.getElementById('targetPart2Pill').textContent = `เป้าส่วนที่ 2(สมรรถนะกำลังพล): ${target2}`;
+            document.getElementById('targetTotalPill').textContent = `เป้าหมายค่าคะแนนรวม: ${targetTotal}`;
+            document.getElementById('targetPart1Pill').textContent = `ส่วนที่ 1(ผลสัมฤทธิ์ของงาน): ${target1}`;
+            document.getElementById('targetPart2Pill').textContent = `ส่วนที่ 2(สมรรถนะกำลังพล): ${target2}`;
 
             // การ์ดสรุป 3 ใบ + ค่าหาร 5
             document.getElementById('part1Score').textContent = sum1;
