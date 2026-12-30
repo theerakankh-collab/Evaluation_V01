@@ -133,7 +133,7 @@
                             <span class="text-emerald-600 font-semibold">90.00%</span>
                             <span>100.00%</span>
                         </div>
-                        <input id="percentSlider" type="range" min="0" max="100" step="0.01" value="80.00" class="w-full grade-slider">
+                        <input id="percentSlider" type="range" min="0" max="100" step="0.10" value="80.00" class="w-full grade-slider">
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
@@ -690,10 +690,13 @@
             renderQuestionList('part2List', PART2_QUESTIONS, part2Selection, 2);
         }
 
-        function setPercentAndBalance(newPct) {
+        function setPercentAndBalance(newPct, roundToTenth = false) {
             const parsed = Number(newPct);
             if (Number.isNaN(parsed)) return;
-            currentPercent = Math.max(0, Math.min(100, Math.round(parsed * 100) / 100));
+            const rounded = roundToTenth
+                ? Math.round(parsed * 10) / 10
+                : Math.round(parsed * 100) / 100;
+            currentPercent = Math.max(0, Math.min(100, rounded));
             applyBalancedForCurrentPercent();
             renderAll();
         }
@@ -703,7 +706,7 @@
         });
 
         document.getElementById('percentSlider').addEventListener('input', (e) => {
-            setPercentAndBalance(e.target.value);
+            setPercentAndBalance(e.target.value, true);
         });
 
         document.querySelectorAll('.preset-btn').forEach((btn) => {
