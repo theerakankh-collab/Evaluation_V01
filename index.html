@@ -245,7 +245,7 @@
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1">
                     <span id="part1Div5Badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-sm font-bold bg-indigo-50 text-indigo-700 border-2 border-indigo-400">
-                        ผลสัมฤทธิ์ของงาน หาร 5: 0.00
+                        ผลสัมฤทธิ์ของงาน -> : 0.00
                     </span>
                     <span id="part1TargetDiv5" class="text-[14px] font-medium text-slate-500">เป้า ÷ 5: 0.00</span>
                 </div>
@@ -269,7 +269,7 @@
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1">
                     <span id="part2Div5Badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-sm font-bold bg-sky-50 text-sky-700 border-2 border-sky-400">
-                        สมรรถนะกำลังพล หาร 5: 0.00
+                        สมรรถนะกำลังพล -> : 0.00
                     </span>
                     <span id="part2TargetDiv5" class="text-[14px] font-medium text-slate-500">เป้า ÷ 5: 0.00</span>
                 </div>
@@ -296,7 +296,7 @@
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1">
                     <span id="totalDiv5Badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-sm font-bold bg-emerald-400/15 text-emerald-300 border-2 border-emerald-400">
-                        ผลการประเมิน หาร 5: 0.00
+                        ผลการประเมิน -> : 0.00
                     </span>
                     <span id="totalTargetDiv5" class="text-[14px] font-medium text-slate-400">เป้า ÷ 5: 0.00</span>
                 </div>
@@ -620,14 +620,14 @@
             document.getElementById('part1Score').textContent = sum1;
             document.getElementById('part1PctBadge').textContent = `${pct1.toFixed(2)}%`;
             document.getElementById('part1Bar').style.width = `${Math.min(100, (sum1 / MAX_PART1) * 100)}%`;
-            document.getElementById('part1Div5Badge').textContent = `ผลสัมฤทธิ์ของงาน หาร 5: ${formatDiv5(sum1)}`;
+            document.getElementById('part1Div5Badge').textContent = `ผลสัมฤทธิ์ของงาน -> : ${formatDiv5(sum1)}`;
             document.getElementById('part1TargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(target1)}`;
             document.getElementById('part1Compare').innerHTML = `<span>เป้า: ${target1}</span><span>${sum1 >= target1 ? 'ถึง/เกินเป้า' : `ขาดอีก ${target1 - sum1}`}</span>`;
 
             document.getElementById('part2Score').textContent = sum2;
             document.getElementById('part2PctBadge').textContent = `${pct2.toFixed(2)}%`;
             document.getElementById('part2Bar').style.width = `${Math.min(100, (sum2 / MAX_PART2) * 100)}%`;
-            document.getElementById('part2Div5Badge').textContent = `สมรรถนะกำลังพล หาร 5: ${formatDiv5(sum2)}`;
+            document.getElementById('part2Div5Badge').textContent = `สมรรถนะกำลังพล -> : ${formatDiv5(sum2)}`;
             document.getElementById('part2TargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(target2)}`;
             document.getElementById('part2Compare').innerHTML = `<span>เป้า: ${target2}</span><span>${sum2 >= target2 ? 'ถึง/เกินเป้า' : `ขาดอีก ${target2 - sum2}`}</span>`;
 
@@ -637,7 +637,7 @@
             totalGradeBadge.textContent = grade.label;
             totalGradeBadge.className = `px-3.5 py-1 rounded-full text-xl font-bold ${grade.badgeClass}`;
             document.getElementById('totalBar').style.width = `${Math.min(100, (total / MAX_TOTAL) * 100)}%`;
-            document.getElementById('totalDiv5Badge').textContent = `ผลการประเมิน หาร 5: ${formatDiv5(total)}`;
+            document.getElementById('totalDiv5Badge').textContent = `ผลการประเมิน -> : ${formatDiv5(total)}`;
             document.getElementById('totalTargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(targetTotal)}`;
             document.getElementById('totalCompare').innerHTML = `<span>เป้า: ${targetTotal}</span><span>${total >= targetTotal ? 'ถึง/เกินเป้า' : `ขาดอีก ${targetTotal - total}`}</span>`;
 
