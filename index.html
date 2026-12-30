@@ -137,7 +137,7 @@
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
                             <h2 id="statusTitle" class="text-lg font-bold">เกณฑ์ ดีมาก (80%–89.99%)</h2>
-                            <span id="statusRuleTag" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/80 border border-current/15">เกณฑ์ขั้นต่ำ (Math.ceil)</span>
+                        <!--    <span id="statusRuleTag" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/80 border border-current/15">เกณฑ์ขั้นต่ำ (Math.ceil)</span> -->
                         </div>
                         <p id="statusDesc" class="text-sm opacity-90 mt-0.5">คะแนนเป้าหมายรวม 400 จาก 500 คะแนน</p>
                     </div>
@@ -618,7 +618,7 @@
             document.getElementById('statusIconWrap').className = `w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${grade.iconClass}`;
             document.getElementById('statusTitle').textContent = grade.title;
             document.getElementById('statusDesc').textContent = `${grade.desc} • คะแนนรวมปัจจุบัน ${total} คะแนน (${totalPct.toFixed(2)}%)`;
-            document.getElementById('statusRuleTag').textContent = isBelow60 ? 'เพดานสูงสุด (Math.floor)' : 'เกณฑ์ขั้นต่ำ (Math.ceil)';
+            // document.getElementById('statusRuleTag').textContent = isBelow60 ? 'เพดานสูงสุด (Math.floor)' : 'เกณฑ์ขั้นต่ำ (Math.ceil)';
             document.getElementById('targetTotalPill').textContent = `เป้าหมายค่าคะแนนรวม: ${targetTotal}`;
             document.getElementById('targetPart1Pill').textContent = `ส่วนที่ 1(ผลสัมฤทธิ์ของงาน): ${target1}`;
             document.getElementById('targetPart2Pill').textContent = `ส่วนที่ 2(สมรรถนะกำลังพล): ${target2}`;
