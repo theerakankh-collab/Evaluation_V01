@@ -230,11 +230,11 @@
 
         <!-- Summary Cards (3 Cards + ÷ 5 display) -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <!-- Part 1 Card -->
-            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 space-y-4">
-                <div class="flex items-center justify-between">
+            <!-- Part 1 Card (เพิ่มขอบสี indigo) -->
+            <div class="bg-white rounded-3xl border-2 border-indigo-400 shadow-sm p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
                     <span class="text-sm font-semibold text-slate-600">ส่วนที่ 1(ผลสัมฤทธิ์ของงาน)(6 ข้อ)</span>
-                    <span id="part1PctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">0.00%</span>
+                    <span id="part1PctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-300">0.00%</span>
                 </div>
                 <div class="flex items-baseline gap-2">
                     <span id="part1Score" class="text-4xl font-bold text-slate-900">0</span>
@@ -244,7 +244,7 @@
                     <div id="part1Bar" class="h-full rounded-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1">
-                    <span id="part1Div5Badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                    <span id="part1Div5Badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-sm font-bold bg-indigo-50 text-indigo-700 border-2 border-indigo-400">
                         ผลสัมฤทธิ์ของงาน หาร 5: 0.00
                     </span>
                     <span id="part1TargetDiv5" class="text-[14px] font-medium text-slate-500">เป้า ÷ 5: 0.00</span>
@@ -254,11 +254,11 @@
                 </div>
             </div>
 
-            <!-- Part 2 Card -->
-            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 space-y-4">
-                <div class="flex items-center justify-between">
+            <!-- Part 2 Card (เพิ่มขอบสี sky) -->
+            <div class="bg-white rounded-3xl border-2 border-sky-400 shadow-sm p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
                     <span class="text-sm font-semibold text-slate-600">ส่วนที่ 2(สมรรถนะกำลังพล) (14 ข้อ)</span>
-                    <span id="part2PctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700">0.00%</span>
+                    <span id="part2PctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-300">0.00%</span>
                 </div>
                 <div class="flex items-baseline gap-2">
                     <span id="part2Score" class="text-4xl font-bold text-slate-900">0</span>
@@ -268,7 +268,7 @@
                     <div id="part2Bar" class="h-full rounded-full bg-sky-600 transition-all duration-300" style="width: 0%"></div>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1">
-                    <span id="part2Div5Badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-sm font-bold bg-sky-50 text-sky-700 border border-sky-100">
+                    <span id="part2Div5Badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-sm font-bold bg-sky-50 text-sky-700 border-2 border-sky-400">
                         สมรรถนะกำลังพล หาร 5: 0.00
                     </span>
                     <span id="part2TargetDiv5" class="text-[14px] font-medium text-slate-500">เป้า ÷ 5: 0.00</span>
@@ -278,13 +278,13 @@
                 </div>
             </div>
 
-            <!-- Total Card -->
-            <div class="bg-slate-900 text-white rounded-3xl shadow-sm p-6 space-y-4">
-                <div class="flex items-center justify-between gap-2">
+            <!-- Total Card (เพิ่มขอบสี emerald + ขยายขนาดเกณฑ์และเปอร์เซ็นต์ขึ้น 4 ระดับ) -->
+            <div class="bg-slate-900 text-white rounded-3xl border-2 border-emerald-400 shadow-sm p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-sm font-semibold text-slate-300">คะแนนรวมทั้งหมด</span>
-                    <div class="flex items-center gap-2">
-                        <span id="totalGradeBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30">เกณฑ์ ดีมาก</span>
-                        <span id="totalPctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/15 text-white">0.00%</span>
+                    <div class="flex flex-wrap items-center justify-end gap-2">
+                        <span id="totalGradeBadge" class="px-3.5 py-1 rounded-full text-xl font-bold bg-blue-500/20 text-blue-300 border-2 border-blue-400">เกณฑ์ ดีมาก</span>
+                        <span id="totalPctBadge" class="px-3.5 py-1 rounded-full text-xl font-bold bg-white/15 text-white border-2 border-white/40">0.00%</span>
                     </div>
                 </div>
                 <div class="flex items-baseline gap-2">
@@ -295,7 +295,7 @@
                     <div id="totalBar" class="h-full rounded-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1">
-                    <span id="totalDiv5Badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-sm font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                    <span id="totalDiv5Badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-sm font-bold bg-emerald-400/15 text-emerald-300 border-2 border-emerald-400">
                         ผลการประเมิน หาร 5: 0.00
                     </span>
                     <span id="totalTargetDiv5" class="text-[14px] font-medium text-slate-400">เป้า ÷ 5: 0.00</span>
@@ -475,7 +475,7 @@
                     desc: 'คะแนนช่วง 450 – 500 คะแนน',
                     bannerClass: 'bg-emerald-50 border-emerald-200 text-emerald-900',
                     iconClass: 'bg-emerald-600 text-white',
-                    badgeClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                    badgeClass: 'bg-emerald-500/20 text-emerald-300 border-2 border-emerald-400'
                 };
             }
             if (pct >= 80) {
@@ -486,7 +486,7 @@
                     desc: 'คะแนนช่วง 400 – 449 คะแนน',
                     bannerClass: 'bg-blue-50 border-blue-200 text-blue-900',
                     iconClass: 'bg-blue-600 text-white',
-                    badgeClass: 'bg-blue-500/20 text-blue-300 border border-blue-400/30'
+                    badgeClass: 'bg-blue-500/20 text-blue-300 border-2 border-blue-400'
                 };
             }
             if (pct >= 70) {
@@ -497,7 +497,7 @@
                     desc: 'คะแนนช่วง 350 – 399 คะแนน',
                     bannerClass: 'bg-amber-50 border-amber-200 text-amber-900',
                     iconClass: 'bg-amber-500 text-white',
-                    badgeClass: 'bg-amber-500/20 text-amber-300 border border-amber-400/30'
+                    badgeClass: 'bg-amber-500/20 text-amber-300 border-2 border-amber-400'
                 };
             }
             if (pct >= 60) {
@@ -508,7 +508,7 @@
                     desc: 'คะแนนช่วง 300 – 349 คะแนน',
                     bannerClass: 'bg-orange-50 border-orange-200 text-orange-900',
                     iconClass: 'bg-orange-500 text-white',
-                    badgeClass: 'bg-orange-500/20 text-orange-300 border border-orange-400/30'
+                    badgeClass: 'bg-orange-500/20 text-orange-300 border-2 border-orange-400'
                 };
             }
             return {
@@ -518,7 +518,7 @@
                 desc: 'คะแนนช่วง 0 – 299 คะแนน',
                 bannerClass: 'bg-rose-50 border-rose-200 text-rose-900',
                 iconClass: 'bg-rose-600 text-white',
-                badgeClass: 'bg-rose-500/20 text-rose-300 border border-rose-400/30'
+                badgeClass: 'bg-rose-500/20 text-rose-300 border-2 border-rose-400'
             };
         }
 
@@ -635,7 +635,7 @@
             document.getElementById('totalPctBadge').textContent = `${totalPct.toFixed(2)}%`;
             const totalGradeBadge = document.getElementById('totalGradeBadge');
             totalGradeBadge.textContent = grade.label;
-            totalGradeBadge.className = `px-2.5 py-1 rounded-full text-xs font-bold ${grade.badgeClass}`;
+            totalGradeBadge.className = `px-3.5 py-1 rounded-full text-xl font-bold ${grade.badgeClass}`;
             document.getElementById('totalBar').style.width = `${Math.min(100, (total / MAX_TOTAL) * 100)}%`;
             document.getElementById('totalDiv5Badge').textContent = `ผลการประเมิน หาร 5: ${formatDiv5(total)}`;
             document.getElementById('totalTargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(targetTotal)}`;
