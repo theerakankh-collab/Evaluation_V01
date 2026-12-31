@@ -583,7 +583,7 @@
 
             container.innerHTML = questions.map((q, qIdx) => {
                 const selectedLvl = selection[qIdx];
-               // const selectedScore = q.options[selectedLvl];
+                const selectedScore = q.options[selectedLvl];
 
                 const buttonsHtml = q.options.map((score, lvlIdx) => {
                     const isActive = lvlIdx === selectedLvl;
@@ -609,10 +609,11 @@
                             <span class="text-sm font-bold text-slate-800">
                                 ${q.label}
                             </span>
-
-                      <!--   <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+                        <!--
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
                                 เลือก: ${selectedScore} คะแนน
-                             </span> -->
+                        </span> 
+                        -->
                         </div>
 
                         <div class="flex items-center gap-1.5 sm:gap-2">
