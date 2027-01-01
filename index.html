@@ -458,3 +458,360 @@
 
             for (let baseLvl = 4; baseLvl >= 0; baseLvl--) {
                 const candidateLevels = [baseLvl];
+                if (baseLvl > 0) candidateLevels.push(baseLvl - 1);
+
+                for (const otherLvl of candidateLevels) {
+                    const current = Array(n).fill(baseLvl);
+                    let currentSum = sumAtLevel(baseLvl);
+
+                    if (isBelow60) {
+                        if (currentSum > targetScore) {
+                            const relaxed = Array(n).fill(baseLvl);
+                            let s = sumAtLevel(baseLvl);
+                            for (let i = 0; i < n && s > targetScore; i++) {
+                                if (relaxed[i] < 4) {
+                                    s = s - questions[i].options[relaxed[i]] + questions[i].options[relaxed[i] + 1];
+                                    relaxed[i] += 1;
+                                }
+                            }
+                            if (s <= targetScore && (!foundValid || s > bestScore)) {
+                                foundValid = true;
+                                bestScore = s;
+                                bestIndices = relaxed;
+                            }
+                        } else {
+                            for (let i = 0; i < n; i++) {
+                                if (otherLvl < current[i]) {
+                                    const nextSum = currentSum - questions[i].options[current[i]] + questions[i].options[otherLvl];
+                                    if (nextSum <= targetScore) {
+                                        current[i] = otherLvl;
+                                        currentSum = nextSum;
+                                    }
+                                }
+                            }
+                            if (!foundValid || currentSum > bestScore) {
+                                foundValid = true;
+                                bestScore = currentSum;
+                                bestIndices = current;
+                            }
+                        }
+                    } else {
+                        for (let i = 0; i < n && currentSum < targetScore; i++) {
+                            if (otherLvl < current[i]) {
+                                currentSum = currentSum - questions[i].options[current[i]] + questions[i].options[otherLvl];
+                                current[i] = otherLvl;
+                            }
+                        }
+                        if (currentSum >= targetScore) {
+                            if (!foundValid || currentSum < bestScore) {
+                                foundValid = true;
+                                bestScore = currentSum;
+                                bestIndices = current;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (!isBelow60 && !foundValid) {
+                bestIndices = Array(n).fill(0);
+            }
+            return bestIndices;
+        }
+
+        function applyBalancedForCurrentPercent() {
+            const isBelow60 = currentPercent < 60;
+            const target1 = computeTargetScore(MAX_PART1, currentPercent);
+            const target2 = computeTargetScore(MAX_PART2, currentPercent);
+
+            part1Selection = computeBalancedSelection(PART1_QUESTIONS, target1, isBelow60);
+            part2Selection = computeBalancedSelection(PART2_QUESTIONS, target2, isBelow60);
+            isCustomMode = false;
+        }
+
+        function sumSelection(questions, selection) {
+            return questions.reduce((acc, q, idx) => acc + q.options[selection[idx]], 0);
+        }
+
+        function formatDiv5(score) {
+            return (score / 5).toFixed(2);
+        }
+
+        function getGradeMeta(pct) {
+            if (pct >= 90) {
+                return {
+                    id: 'excellent',
+                    label: 'เกณฑ์ ดีเด่น',
+                    title: 'เกณฑ์ ดีเด่น (90%–100%)',
+                    desc: 'คะแนนช่วง 450 – 500 คะแนน',
+                    totalRange: '450 – 500',
+                    part1Range: '315 – 350',
+                    part2Range: '135 – 150',
+                    bannerClass: 'bg-emerald-200 border-emerald-500 text-emerald-950',
+                    iconClass: 'bg-emerald-800 text-white',
+                    badgeClass: 'bg-emerald-600/30 text-emerald-200 border-2 border-emerald-500'
+                };
+            }
+            if (pct >= 80) {
+                return {
+                    id: 'verygood',
+                    label: 'เกณฑ์ ดีมาก',
+                    title: 'เกณฑ์ ดีมาก (80%–89.99%)',
+                    desc: 'คะแนนช่วง 400 – 449 คะแนน',
+                    totalRange: '400 – 449',
+                    part1Range: '280 – 314',
+                    part2Range: '120 – 134',
+                    bannerClass: 'bg-blue-200 border-blue-500 text-blue-950',
+                    iconClass: 'bg-blue-800 text-white',
+                    badgeClass: 'bg-blue-600/30 text-blue-200 border-2 border-blue-500'
+                };
+            }
+            if (pct >= 70) {
+                return {
+                    id: 'good',
+                    label: 'เกณฑ์ ดี',
+                    title: 'เกณฑ์ ดี (70%–79.99%)',
+                    desc: 'คะแนนช่วง 350 – 399 คะแนน',
+                    totalRange: '350 – 399',
+                    part1Range: '245 – 279',
+                    part2Range: '105 – 119',
+                    bannerClass: 'bg-amber-200 border-amber-500 text-amber-950',
+                    iconClass: 'bg-amber-700 text-white',
+                    badgeClass: 'bg-amber-600/30 text-amber-200 border-2 border-amber-500'
+                };
+            }
+            if (pct >= 60) {
+                return {
+                    id: 'fair',
+                    label: 'เกณฑ์ พอใช้',
+                    title: 'เกณฑ์ พอใช้ (60%–69.99%)',
+                    desc: 'คะแนนช่วง 300 – 349 คะแนน',
+                    totalRange: '300 – 349',
+                    part1Range: '210 – 244',
+                    part2Range: '90 – 104',
+                    bannerClass: 'bg-orange-200 border-orange-500 text-orange-950',
+                    iconClass: 'bg-orange-700 text-white',
+                    badgeClass: 'bg-orange-600/30 text-orange-200 border-2 border-orange-500'
+                };
+            }
+            return {
+                id: 'below',
+                label: 'ต้องปรับปรุง',
+                title: 'ต้องปรับปรุง (ต่ำกว่า 60%)',
+                desc: 'คะแนนช่วง 0 – 299 คะแนน',
+                totalRange: '0 – 299',
+                part1Range: '0 – 209',
+                part2Range: '0 – 89',
+                bannerClass: 'bg-rose-200 border-rose-500 text-rose-950',
+                iconClass: 'bg-rose-800 text-white',
+                badgeClass: 'bg-rose-600/30 text-rose-200 border-2 border-rose-500'
+            };
+        }
+
+        function renderQuestionList(containerId, questions, selection, partIndex) {
+            const container = document.getElementById(containerId);
+
+            container.innerHTML = questions.map((q, qIdx) => {
+                const selectedLvl = selection[qIdx];
+
+                const buttonsHtml = q.options.map((score, lvlIdx) => {
+                    const isActive = lvlIdx === selectedLvl;
+
+                    const activeClasses = isActive
+                        ? 'bg-emerald-800 text-white border-emerald-800 shadow-sm ring-2 ring-emerald-800/30'
+                        : 'bg-slate-200 text-slate-900 border-slate-400 hover:bg-slate-300';
+
+                    return `
+                        <button type="button"
+                            data-part="${partIndex}"
+                            data-qindex="${qIdx}"
+                            data-lvl="${lvlIdx}"
+                            class="opt-btn min-h-[44px] py-2 px-1 sm:px-2 rounded-xl border text-center active:scale-95 transition cursor-pointer ${activeClasses}">
+                            <div class="text-xs sm:text-sm font-bold">${score}</div>
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="rounded-2xl border border-slate-400 p-3 sm:p-3.5 space-y-2.5 bg-white">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                                ${q.label}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+                            ${buttonsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            const sum1 = sumSelection(PART1_QUESTIONS, part1Selection);
+            const sum2 = sumSelection(PART2_QUESTIONS, part2Selection);
+            const total = sum1 + sum2;
+
+            const pct1 = (sum1 / MAX_PART1) * 100;
+            const pct2 = (sum2 / MAX_PART2) * 100;
+            const totalPct = (total / MAX_TOTAL) * 100;
+
+            const pctInput = document.getElementById('percentInput');
+            const pctSlider = document.getElementById('percentSlider');
+            const displayPct = isCustomMode ? totalPct : currentPercent;
+            pctInput.value = displayPct.toFixed(2);
+            pctSlider.value = displayPct.toFixed(2);
+
+            const target1 = computeTargetScore(MAX_PART1, currentPercent);
+            const target2 = computeTargetScore(MAX_PART2, currentPercent);
+            const targetTotal = target1 + target2;
+
+            const grade = getGradeMeta(totalPct);
+            const banner = document.getElementById('statusBanner');
+            banner.className = `rounded-2xl border-2 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 transition-colors ${grade.bannerClass}`;
+            document.getElementById('statusIconWrap').className = `w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${grade.iconClass}`;
+            document.getElementById('statusTitle').textContent = grade.title;
+            document.getElementById('statusDesc').textContent = `${grade.desc} • คะแนนรวมปัจจุบัน ${total} คะแนน (${totalPct.toFixed(2)}%)`;
+
+            document.getElementById('targetTotalPill').textContent = `เป้าหมายค่าคะแนนรวม: ${grade.totalRange}`;
+            document.getElementById('targetPart1Pill').textContent = `ส่วนที่ 1 (ผลสัมฤทธิ์ของงาน): ${grade.part1Range}`;
+            document.getElementById('targetPart2Pill').textContent = `ส่วนที่ 2 (สมรรถนะกำลังพล): ${grade.part2Range}`;
+
+            // การ์ดสรุป 3 ใบ + ค่าหาร 5
+            document.getElementById('part1Score').textContent = sum1;
+            document.getElementById('part1PctBadge').textContent = `${pct1.toFixed(2)}%`;
+            document.getElementById('part1Bar').style.width = `${Math.min(100, (sum1 / MAX_PART1) * 100)}%`;
+            document.getElementById('part1Div5Badge').textContent = `ผลสัมฤทธิ์ของงาน -> : ${formatDiv5(sum1)}`;
+            document.getElementById('part1TargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(target1)}`;
+
+            document.getElementById('part2Score').textContent = sum2;
+            document.getElementById('part2PctBadge').textContent = `${pct2.toFixed(2)}%`;
+            document.getElementById('part2Bar').style.width = `${Math.min(100, (sum2 / MAX_PART2) * 100)}%`;
+            document.getElementById('part2Div5Badge').textContent = `สมรรถนะกำลังพล -> : ${formatDiv5(sum2)}`;
+            document.getElementById('part2TargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(target2)}`;
+
+            document.getElementById('totalScore').textContent = total;
+            document.getElementById('totalPctBadge').textContent = `${totalPct.toFixed(2)}%`;
+            const totalGradeBadge = document.getElementById('totalGradeBadge');
+            totalGradeBadge.textContent = grade.label;
+            totalGradeBadge.className = `px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full text-sm sm:text-base lg:text-xl font-bold ${grade.badgeClass}`;
+            document.getElementById('totalBar').style.width = `${Math.min(100, (total / MAX_TOTAL) * 100)}%`;
+            document.getElementById('totalDiv5Badge').textContent = `ผลการประเมิน -> : ${formatDiv5(total)}`;
+            document.getElementById('totalTargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(targetTotal)}`;
+
+            // ไฮไลท์ตารางประเมินค่า
+            document.querySelectorAll('.grade-row').forEach((row) => {
+                row.classList.remove('bg-emerald-200', 'bg-blue-200', 'bg-amber-200', 'bg-orange-200', 'bg-rose-200', 'ring-2', 'ring-inset', 'ring-emerald-600', 'ring-blue-600', 'ring-amber-600', 'ring-orange-600', 'ring-rose-600');
+            });
+            const activeRowMap = {
+                excellent: ['bg-emerald-200', 'ring-2', 'ring-inset', 'ring-emerald-600'],
+                verygood: ['bg-blue-200', 'ring-2', 'ring-inset', 'ring-blue-600'],
+                good: ['bg-amber-200', 'ring-2', 'ring-inset', 'ring-amber-600'],
+                fair: ['bg-orange-200', 'ring-2', 'ring-inset', 'ring-orange-600'],
+                below: ['bg-rose-200', 'ring-2', 'ring-inset', 'ring-rose-600']
+            };
+            const activeRow = document.getElementById(`gradeRow-${grade.id}`);
+            if (activeRow) {
+                activeRow.classList.add(...activeRowMap[grade.id]);
+            }
+
+            renderQuestionList('part1List', PART1_QUESTIONS, part1Selection, 1);
+            renderQuestionList('part2List', PART2_QUESTIONS, part2Selection, 2);
+        }
+
+        function setPercentAndBalance(newPct, roundToTenth = false) {
+            const parsed = Number(newPct);
+            if (Number.isNaN(parsed)) return;
+            const rounded = roundToTenth
+                ? Math.round(parsed * 10) / 10
+                : Math.round(parsed * 100) / 100;
+            currentPercent = Math.max(0, Math.min(100, rounded));
+            applyBalancedForCurrentPercent();
+            renderAll();
+        }
+
+        document.getElementById('percentInput').addEventListener('input', (e) => {
+            setPercentAndBalance(e.target.value);
+        });
+
+        document.getElementById('percentSlider').addEventListener('input', (e) => {
+            setPercentAndBalance(e.target.value, true);
+        });
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                setPercentAndBalance(btn.dataset.preset);
+            });
+        });
+
+        document.querySelectorAll('.grade-row').forEach((row) => {
+            row.addEventListener('click', () => {
+                setPercentAndBalance(row.dataset.jump);
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.opt-btn');
+            if (!btn) return;
+            const part = Number(btn.dataset.part);
+            const qIndex = Number(btn.dataset.qindex);
+            const lvl = Number(btn.dataset.lvl);
+
+            if (part === 1) {
+                part1Selection[qIndex] = lvl;
+            } else if (part === 2) {
+                part2Selection[qIndex] = lvl;
+            }
+
+            isCustomMode = true;
+            const total = sumSelection(PART1_QUESTIONS, part1Selection) + sumSelection(PART2_QUESTIONS, part2Selection);
+            currentPercent = Math.round(((total / MAX_TOTAL) * 100) * 100) / 100;
+            renderAll();
+        });
+
+        applyBalancedForCurrentPercent();
+        renderAll();
+    </script>
+
+    <!-- ================= FOOTER (ใช้ Tailwind CSS ทั้งหมด) ================= -->
+    <footer class="app-footer max-w-7xl mx-auto">
+        <div class="py-6 sm:py-8 px-4 sm:px-6 text-center">
+            <div class="mb-3 flex flex-col items-center">
+                <div class="footer-icon mb-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <h5 class="text-base sm:text-lg font-bold mb-1">
+                    ระบบคำนวณเกณฑ์คะแนนและประเมินค่า Version 2.0.3
+                </h5>
+            </div>
+
+            <hr class="footer-line max-w-4xl mx-auto">
+
+            <div class="flex flex-wrap justify-center gap-6 py-1">
+                <div>
+                    <div class="footer-label">ปรับปรุงล่าสุด</div>
+                    <div class="footer-value">01 มกราคม 2570</div>
+                </div>
+            </div>
+
+            <hr class="footer-line max-w-4xl mx-auto">
+
+            <div class="footer-description max-w-xl mx-auto">
+                พัฒนาขึ้นเพื่อสนับสนุนการคำนวณคะแนน
+                และประเมินผลการปฏิบัติงานของกำลังพล
+            </div>
+
+            <div class="footer-copy mt-3">
+                จัดทำโดย ฝ่ายธุรการและกำลังพล กรมทหารสื่อสารที่ 1
+                <br>
+                © 2027 All Rights Reserved
+            </div>
+        </div>
+    </footer>
+    <!-- ================= END FOOTER ================= -->
+</body>
+</html>
+```[cite: 4]
