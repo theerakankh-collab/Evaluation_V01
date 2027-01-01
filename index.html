@@ -24,13 +24,13 @@
         .scroll-touch {
             -webkit-overflow-scrolling: touch;
         }
-        /* Custom range slider styling (รองรับทั้ง PC/Mac และ Mobile/iPad) */
+        /* Custom range slider styling (ลดความเข้มสีลง 2 ระดับ) */
         input[type="range"].grade-slider {
             -webkit-appearance: none;
             appearance: none;
             height: 12px;
             border-radius: 9999px;
-            background: linear-gradient(90deg, #e11d48 0%, #ea580c 60%, #d97706 70%, #2563eb 80%, #059669 90%, #047857 100%);
+            background: linear-gradient(90deg, #fda4af 0%, #fdba74 60%, #fcd34d 70%, #93c5fd 80%, #6ee7b7 90%, #10b981 100%);
             outline: none;
             cursor: pointer;
         }
@@ -42,7 +42,7 @@
             border-radius: 9999px;
             background: #ffffff;
             border: 3px solid #0f172a;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.35);
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
             cursor: pointer;
             transition: transform 0.15s ease;
         }
@@ -56,7 +56,7 @@
             border-radius: 9999px;
             background: #ffffff;
             border: 3px solid #0f172a;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.35);
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
             cursor: pointer;
         }
         @media (min-width: 768px) {
@@ -70,7 +70,7 @@
             }
         }
 
-        /* ================= HEADER CSS (รูปแบบเดียวกับ FOOTER) ================= */
+        /* ================= HEADER CSS (คงระดับสีเดิม) ================= */
         .app-header {
             background: #142c49;
             color: #ffffff;
@@ -96,7 +96,7 @@
             color: #d5deea;
         }
 
-        /* ================= FOOTER CSS ================= */
+        /* ================= FOOTER CSS (คงระดับสีเดิม) ================= */
         .app-footer {
             background: #142c49;
             color: #ffffff;
@@ -134,10 +134,10 @@
         }
     </style>
 </head>
-<body class="bg-slate-200 text-slate-900 min-h-screen antialiased overflow-x-hidden">
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased overflow-x-hidden">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 space-y-4 sm:space-y-6">
 
-        <!-- ================= HEADER (รูปแบบเดียวกับ FOOTER) ================= -->
+        <!-- ================= HEADER (คงเดิม) ================= -->
         <header class="app-header shadow-md p-5 sm:p-8 flex flex-col items-center justify-center text-center">
             <div class="space-y-3 flex flex-col items-center w-full">
                 <h1 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white leading-snug">
@@ -163,48 +163,48 @@
         <!-- ================= END HEADER ================= -->
 
         <!-- Top Control Section -->
-        <section class="bg-white rounded-2xl sm:rounded-3xl border-2 border-slate-400 shadow-sm p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
+        <section class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
                 <!-- Percent Numeric Input -->
                 <div class="lg:col-span-4 space-y-2">
-                    <label for="percentInput" class="block text-xs sm:text-sm font-semibold text-slate-900">
+                    <label for="percentInput" class="block text-xs sm:text-sm font-semibold text-slate-700">
                         เปอร์เซ็นต์เป้าหมาย / ปัจจุบัน (%)
                     </label>
                     <div class="relative">
                         <input id="percentInput" type="number" inputmode="decimal" min="0" max="100" step="0.10" value="80.00"
-                            class="w-full rounded-2xl border-2 border-slate-500 bg-slate-200 px-4 py-2.5 sm:py-3 pr-12 text-xl sm:text-2xl font-bold text-slate-900 focus:bg-white focus:border-indigo-700 focus:ring-4 focus:ring-indigo-700/20 outline-none transition">
-                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-base sm:text-lg font-bold text-slate-600">%</span>
+                            class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-2.5 sm:py-3 pr-12 text-xl sm:text-2xl font-bold text-slate-800 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 outline-none transition">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-base sm:text-lg font-bold text-slate-400">%</span>
                     </div>
                 </div>
 
                 <!-- Slider & Quick Presets -->
                 <div class="lg:col-span-8 space-y-4">
                     <div class="px-1">
-                        <div class="relative h-5 text-[10px] sm:text-xs font-semibold text-slate-700 mb-2">
+                        <div class="relative h-5 text-[10px] sm:text-xs font-semibold text-slate-500 mb-2">
                             <span class="absolute left-0">0%</span>
-                            <span class="absolute -translate-x-1/2 text-orange-800 font-bold" style="left: 60%;">60%</span>
-                            <span class="absolute -translate-x-1/2 text-amber-800 font-bold" style="left: 70%;">70%</span>
-                            <span class="absolute -translate-x-1/2 text-blue-800 font-bold" style="left: 80%;">80%</span>
-                            <span class="absolute -translate-x-1/2 text-emerald-800 font-bold" style="left: 90%;">90%</span>
+                            <span class="absolute -translate-x-1/2 text-orange-600 font-bold" style="left: 60%;">60%</span>
+                            <span class="absolute -translate-x-1/2 text-amber-600 font-bold" style="left: 70%;">70%</span>
+                            <span class="absolute -translate-x-1/2 text-blue-600 font-bold" style="left: 80%;">80%</span>
+                            <span class="absolute -translate-x-1/2 text-emerald-600 font-bold" style="left: 90%;">90%</span>
                             <span class="absolute right-0">100%</span>
                         </div>
                         <input id="percentSlider" type="range" min="0" max="100" step="0.1" value="80.00" class="w-full grade-slider">
                     </div>
 
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                        <span class="text-xs font-bold text-slate-700 mr-1 w-full sm:w-auto">ปุ่มลัด:</span>
-                        <button type="button" data-preset="59.99" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-200 text-rose-900 border-2 border-rose-400 hover:bg-rose-300 active:scale-95 transition cursor-pointer">59.99%</button>
-                        <button type="button" data-preset="60.00" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-200 text-orange-900 border-2 border-orange-400 hover:bg-orange-300 active:scale-95 transition cursor-pointer">60.00%</button>
-                        <button type="button" data-preset="70.00" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-200 text-amber-900 border-2 border-amber-400 hover:bg-amber-300 active:scale-95 transition cursor-pointer">70.00%</button>
-                        <button type="button" data-preset="80.00" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-200 text-blue-900 border-2 border-blue-400 hover:bg-blue-300 active:scale-95 transition cursor-pointer">80.00%</button>
-                        <button type="button" data-preset="90.00" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-200 text-emerald-900 border-2 border-emerald-400 hover:bg-emerald-300 active:scale-95 transition cursor-pointer">90.00%</button>
-                        <button type="button" data-preset="100.00" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-200 text-indigo-900 border-2 border-indigo-400 hover:bg-indigo-300 active:scale-95 transition cursor-pointer">100.00%</button>
+                        <span class="text-xs font-bold text-slate-500 mr-1 w-full sm:w-auto">ปุ่มลัด:</span>
+                        <button type="button" data-preset="59.99" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 active:scale-95 transition cursor-pointer">59.99%</button>
+                        <button type="button" data-preset="60.00" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100 active:scale-95 transition cursor-pointer">60.00%</button>
+                        <button type="button" data-preset="70.00" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 active:scale-95 transition cursor-pointer">70.00%</button>
+                        <button type="button" data-preset="80.00" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 active:scale-95 transition cursor-pointer">80.00%</button>
+                        <button type="button" data-preset="90.00" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 active:scale-95 transition cursor-pointer">90.00%</button>
+                        <button type="button" data-preset="100.00" class="preset-btn flex-1 sm:flex-none min-w-[74px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 active:scale-95 transition cursor-pointer">100.00%</button>
                     </div>
                 </div>
             </div>
 
             <!-- Grade Status Banner -->
-            <div id="statusBanner" class="rounded-2xl border-2 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 transition-colors">
+            <div id="statusBanner" class="rounded-2xl border p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 transition-colors">
                 <div class="flex items-start sm:items-center gap-3 sm:gap-3.5">
                     <div id="statusIconWrap" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm">
                         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -221,17 +221,17 @@
                 
                 <div class="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-stretch sm:items-center gap-2 text-xs sm:text-sm font-bold">
                     <span id="targetTotalPill"
-                        class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-400 text-slate-900 text-center sm:text-left whitespace-nowrap">
+                        class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-700 text-center sm:text-left whitespace-nowrap">
                         เป้าหมายค่าคะแนนรวม: 400 – 449
                     </span>
 
                     <div class="flex flex-col gap-1.5 sm:gap-2">
                         <span id="targetPart1Pill"
-                            class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-400 text-slate-900 text-center sm:text-left whitespace-nowrap">
+                            class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-700 text-center sm:text-left whitespace-nowrap">
                             ส่วนที่ 1 (ผลสัมฤทธิ์ของงาน): 280 – 314
                         </span>
                         <span id="targetPart2Pill"
-                            class="px-3 py-1.5 rounded-xl bg-white border-2 border-slate-400 text-slate-900 text-center sm:text-left whitespace-nowrap">
+                            class="px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-slate-700 text-center sm:text-left whitespace-nowrap">
                             ส่วนที่ 2 (สมรรถนะกำลังพล): 120 – 134
                         </span>
                     </div>
@@ -240,19 +240,19 @@
         </section>
 
         <!-- Grade Criteria Table (5 Rows) -->
-        <section class="bg-white rounded-2xl sm:rounded-3xl border-2 border-slate-400 shadow-sm p-4 sm:p-6 lg:p-8 space-y-3 sm:space-y-4">
+        <section class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 lg:p-8 space-y-3 sm:space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">ตารางเกณฑ์ประเมินค่า (5 เกณฑ์)</h2>
-                    <p class="text-xs sm:text-sm text-slate-700">คลิกหรือแตะที่แถวใดก็ได้เพื่อกระโดดไปยังเปอร์เซ็นต์เริ่มต้นของเกณฑ์นั้น</p>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-800">ตารางเกณฑ์ประเมินค่า (5 เกณฑ์)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">คลิกหรือแตะที่แถวใดก็ได้เพื่อกระโดดไปยังเปอร์เซ็นต์เริ่มต้นของเกณฑ์นั้น</p>
                 </div>
             </div>
 
             <div class="overflow-x-auto scroll-touch -mx-1 px-1 sm:mx-0 sm:px-0">
-                <div class="rounded-2xl border-2 border-slate-400 overflow-hidden min-w-[640px]">
+                <div class="rounded-2xl border border-slate-200 overflow-hidden min-w-[640px]">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
-                            <tr class="bg-slate-200 text-slate-800 border-b-2 border-slate-400">
+                            <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
                                 <th class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold">เปอร์เซ็นต์</th>
                                 <th class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold">คำอธิบาย</th>
                                 <th class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-center">ช่วงเปอร์เซ็นต์</th>
@@ -261,42 +261,42 @@
                                 <th class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-center">รวม (500)</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-300">
-                            <tr id="gradeRow-excellent" data-jump="90.00" class="grade-row cursor-pointer hover:bg-emerald-200/70 transition">
-                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-emerald-900 whitespace-nowrap">90%–100%</td>
-                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-900 whitespace-nowrap">เกณฑ์ ดีเด่น</td>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr id="gradeRow-excellent" data-jump="90.00" class="grade-row cursor-pointer hover:bg-emerald-50/70 transition">
+                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-emerald-700 whitespace-nowrap">90%–100%</td>
+                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-700 whitespace-nowrap">เกณฑ์ ดีเด่น</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">90.00% – 100.00%</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">315 – 350</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">135 – 150</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center font-bold whitespace-nowrap">450 – 500</td>
                             </tr>
-                            <tr id="gradeRow-verygood" data-jump="80.00" class="grade-row cursor-pointer hover:bg-blue-200/70 transition">
-                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-blue-900 whitespace-nowrap">80%–89.99%</td>
-                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-900 whitespace-nowrap">เกณฑ์ ดีมาก</td>
+                            <tr id="gradeRow-verygood" data-jump="80.00" class="grade-row cursor-pointer hover:bg-blue-50/70 transition">
+                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-blue-700 whitespace-nowrap">80%–89.99%</td>
+                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-700 whitespace-nowrap">เกณฑ์ ดีมาก</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">80.00% – 89.99%</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">280 – 314</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">120 – 134</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center font-bold whitespace-nowrap">400 – 449</td>
                             </tr>
-                            <tr id="gradeRow-good" data-jump="70.00" class="grade-row cursor-pointer hover:bg-amber-200/70 transition">
-                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-amber-900 whitespace-nowrap">70%–79.99%</td>
-                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-900 whitespace-nowrap">เกณฑ์ ดี</td>
+                            <tr id="gradeRow-good" data-jump="70.00" class="grade-row cursor-pointer hover:bg-amber-50/70 transition">
+                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-amber-700 whitespace-nowrap">70%–79.99%</td>
+                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-700 whitespace-nowrap">เกณฑ์ ดี</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">70.00% – 79.99%</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">245 – 279</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">105 – 119</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center font-bold whitespace-nowrap">350 – 399</td>
                             </tr>
-                            <tr id="gradeRow-fair" data-jump="60.00" class="grade-row cursor-pointer hover:bg-orange-200/70 transition">
-                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-orange-900 whitespace-nowrap">60%–69.99%</td>
-                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-900 whitespace-nowrap">เกณฑ์ พอใช้</td>
+                            <tr id="gradeRow-fair" data-jump="60.00" class="grade-row cursor-pointer hover:bg-orange-50/70 transition">
+                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-orange-700 whitespace-nowrap">60%–69.99%</td>
+                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-700 whitespace-nowrap">เกณฑ์ พอใช้</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">60.00% – 69.99%</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">210 – 244</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">90 – 104</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center font-bold whitespace-nowrap">300 – 349</td>
                             </tr>
-                            <tr id="gradeRow-below" data-jump="59.99" class="grade-row cursor-pointer hover:bg-rose-200/70 transition">
-                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-rose-900 whitespace-nowrap">ต่ำกว่า 60%</td>
-                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-900 whitespace-nowrap">ต้องปรับปรุง</td>
+                            <tr id="gradeRow-below" data-jump="59.99" class="grade-row cursor-pointer hover:bg-rose-50/70 transition">
+                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-rose-700 whitespace-nowrap">ต่ำกว่า 60%</td>
+                                <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-700 whitespace-nowrap">ต้องปรับปรุง</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">0.00% – 59.99%</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">0 – 209</td>
                                 <td class="py-3 px-3 sm:py-3.5 sm:px-4 text-center whitespace-nowrap">0 – 89</td>
@@ -311,68 +311,68 @@
         <!-- Summary Cards (3 Cards + ÷ 5 display) -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             <!-- Part 1 Card -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl border-2 border-indigo-600 shadow-sm p-5 sm:p-6 space-y-3.5 sm:space-y-4">
+            <div class="bg-white rounded-2xl sm:rounded-3xl border border-indigo-400 shadow-sm p-5 sm:p-6 space-y-3.5 sm:space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-semibold text-slate-800">ส่วนที่ 1 (ผลสัมฤทธิ์ของงาน)(6 ข้อ)</span>
-                    <span id="part1PctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-200 text-indigo-900 border border-indigo-500">0.00%</span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-600">ส่วนที่ 1 (ผลสัมฤทธิ์ของงาน)(6 ข้อ)</span>
+                    <span id="part1PctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-300">0.00%</span>
                 </div>
                 <div class="flex items-baseline gap-2">
-                    <span id="part1Score" class="text-3xl sm:text-4xl font-bold text-slate-900">0</span>
-                    <span class="text-xs sm:text-sm font-medium text-slate-700">/ 350 คะแนน</span>
+                    <span id="part1Score" class="text-3xl sm:text-4xl font-bold text-slate-800">0</span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-500">/ 350 คะแนน</span>
                 </div>
-                <div class="w-full h-2.5 rounded-full bg-slate-300 overflow-hidden">
-                    <div id="part1Bar" class="h-full rounded-full bg-indigo-800 transition-all duration-300" style="width: 0%"></div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                    <div id="part1Bar" class="h-full rounded-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <span id="part1Div5Badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-indigo-200 text-indigo-900 border-2 border-indigo-600">
+                    <span id="part1Div5Badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-400">
                         ผลสัมฤทธิ์ของงาน -> : 0.00
                     </span>
-                    <span id="part1TargetDiv5" class="text-xs sm:text-sm font-semibold text-slate-700">เป้า ÷ 5: 0.00</span>
+                    <span id="part1TargetDiv5" class="text-xs sm:text-sm font-semibold text-slate-500">เป้า ÷ 5: 0.00</span>
                 </div>
             </div>
 
             <!-- Part 2 Card -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl border-2 border-sky-600 shadow-sm p-5 sm:p-6 space-y-3.5 sm:space-y-4">
+            <div class="bg-white rounded-2xl sm:rounded-3xl border border-sky-400 shadow-sm p-5 sm:p-6 space-y-3.5 sm:space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-semibold text-slate-800">ส่วนที่ 2 (สมรรถนะกำลังพล) (14 ข้อ)</span>
-                    <span id="part2PctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-200 text-sky-900 border border-sky-500">0.00%</span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-600">ส่วนที่ 2 (สมรรถนะกำลังพล) (14 ข้อ)</span>
+                    <span id="part2PctBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-300">0.00%</span>
                 </div>
                 <div class="flex items-baseline gap-2">
-                    <span id="part2Score" class="text-3xl sm:text-4xl font-bold text-slate-900">0</span>
-                    <span class="text-xs sm:text-sm font-medium text-slate-700">/ 150 คะแนน</span>
+                    <span id="part2Score" class="text-3xl sm:text-4xl font-bold text-slate-800">0</span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-500">/ 150 คะแนน</span>
                 </div>
-                <div class="w-full h-2.5 rounded-full bg-slate-300 overflow-hidden">
-                    <div id="part2Bar" class="h-full rounded-full bg-sky-800 transition-all duration-300" style="width: 0%"></div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                    <div id="part2Bar" class="h-full rounded-full bg-sky-600 transition-all duration-300" style="width: 0%"></div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <span id="part2Div5Badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-sky-200 text-sky-900 border-2 border-sky-600">
+                    <span id="part2Div5Badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-sky-50 text-sky-700 border border-sky-400">
                         สมรรถนะกำลังพล -> : 0.00
                     </span>
-                    <span id="part2TargetDiv5" class="text-xs sm:text-sm font-semibold text-slate-700">เป้า ÷ 5: 0.00</span>
+                    <span id="part2TargetDiv5" class="text-xs sm:text-sm font-semibold text-slate-500">เป้า ÷ 5: 0.00</span>
                 </div>
             </div>
 
             <!-- Total Card -->
-            <div class="bg-slate-900 text-white rounded-2xl sm:rounded-3xl border-2 border-emerald-600 shadow-sm p-5 sm:p-6 space-y-3.5 sm:space-y-4">
+            <div class="bg-slate-800 text-white rounded-2xl sm:rounded-3xl border border-emerald-400 shadow-sm p-5 sm:p-6 space-y-3.5 sm:space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-semibold text-slate-200">คะแนนรวมทั้งหมด</span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-300">คะแนนรวมทั้งหมด</span>
                     <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
-                        <span id="totalGradeBadge" class="px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full text-sm sm:text-base lg:text-xl font-bold bg-blue-600/30 text-blue-200 border-2 border-blue-500">เกณฑ์ ดีมาก</span>
-                        <span id="totalPctBadge" class="px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full text-sm sm:text-base lg:text-xl font-bold bg-white/20 text-white border-2 border-white/60">0.00%</span>
+                        <span id="totalGradeBadge" class="px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full text-sm sm:text-base lg:text-xl font-bold bg-blue-400/20 text-blue-200 border border-blue-300">เกณฑ์ ดีมาก</span>
+                        <span id="totalPctBadge" class="px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full text-sm sm:text-base lg:text-xl font-bold bg-white/10 text-white border border-white/40">0.00%</span>
                     </div>
                 </div>
                 <div class="flex items-baseline gap-2">
                     <span id="totalScore" class="text-3xl sm:text-4xl font-bold text-white">0</span>
-                    <span class="text-xs sm:text-sm font-medium text-slate-300">/ 500 คะแนน</span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-400">/ 500 คะแนน</span>
                 </div>
-                <div class="w-full h-2.5 rounded-full bg-white/25 overflow-hidden">
-                    <div id="totalBar" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+                <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+                    <div id="totalBar" class="h-full rounded-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <span id="totalDiv5Badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600/25 text-emerald-200 border-2 border-emerald-500">
+                    <span id="totalDiv5Badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400/15 text-emerald-200 border border-emerald-300">
                         ผลการประเมิน -> : 0.00
                     </span>
-                    <span id="totalTargetDiv5" class="text-xs sm:text-sm font-semibold text-slate-300">เป้า ÷ 5: 0.00</span>
+                    <span id="totalTargetDiv5" class="text-xs sm:text-sm font-semibold text-slate-400">เป้า ÷ 5: 0.00</span>
                 </div>
             </div>
         </section>
@@ -380,20 +380,20 @@
         <!-- Questions Sections -->
         <section class="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
             <!-- Part 1 -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl border-2 border-slate-400 shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-300 pb-3 sm:pb-4">
+            <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 sm:pb-4">
                     <div>
-                        <h2 class="text-base sm:text-lg lg:text-xl font-bold text-slate-900">ส่วนที่ 1 (ผลสัมฤทธิ์ของงาน): 6 ข้อ (เต็ม 350)</h2>
+                        <h2 class="text-base sm:text-lg lg:text-xl font-bold text-slate-800">ส่วนที่ 1 (ผลสัมฤทธิ์ของงาน): 6 ข้อ (เต็ม 350)</h2>
                     </div>
                 </div>
                 <div id="part1List" class="space-y-2.5 sm:space-y-3"></div>
             </div>
 
             <!-- Part 2 -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl border-2 border-slate-400 shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-300 pb-3 sm:pb-4">
+            <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 sm:pb-4">
                     <div>
-                        <h2 class="text-base sm:text-lg lg:text-xl font-bold text-slate-900">ส่วนที่ 2 (สมรรถนะกำลังพล): 14 ข้อ (เต็ม 150)</h2>
+                        <h2 class="text-base sm:text-lg lg:text-xl font-bold text-slate-800">ส่วนที่ 2 (สมรรถนะกำลังพล): 14 ข้อ (เต็ม 150)</h2>
                     </div>
                 </div>
                 <div id="part2List" class="space-y-2.5 sm:space-y-3"></div>
@@ -547,9 +547,9 @@
                     totalRange: '450 – 500',
                     part1Range: '315 – 350',
                     part2Range: '135 – 150',
-                    bannerClass: 'bg-emerald-200 border-emerald-500 text-emerald-950',
-                    iconClass: 'bg-emerald-800 text-white',
-                    badgeClass: 'bg-emerald-600/30 text-emerald-200 border-2 border-emerald-500'
+                    bannerClass: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+                    iconClass: 'bg-emerald-600 text-white',
+                    badgeClass: 'bg-emerald-400/20 text-emerald-200 border border-emerald-300'
                 };
             }
             if (pct >= 80) {
@@ -561,9 +561,9 @@
                     totalRange: '400 – 449',
                     part1Range: '280 – 314',
                     part2Range: '120 – 134',
-                    bannerClass: 'bg-blue-200 border-blue-500 text-blue-950',
-                    iconClass: 'bg-blue-800 text-white',
-                    badgeClass: 'bg-blue-600/30 text-blue-200 border-2 border-blue-500'
+                    bannerClass: 'bg-blue-50 border-blue-200 text-blue-900',
+                    iconClass: 'bg-blue-600 text-white',
+                    badgeClass: 'bg-blue-400/20 text-blue-200 border border-blue-300'
                 };
             }
             if (pct >= 70) {
@@ -575,9 +575,9 @@
                     totalRange: '350 – 399',
                     part1Range: '245 – 279',
                     part2Range: '105 – 119',
-                    bannerClass: 'bg-amber-200 border-amber-500 text-amber-950',
-                    iconClass: 'bg-amber-700 text-white',
-                    badgeClass: 'bg-amber-600/30 text-amber-200 border-2 border-amber-500'
+                    bannerClass: 'bg-amber-50 border-amber-200 text-amber-900',
+                    iconClass: 'bg-amber-500 text-white',
+                    badgeClass: 'bg-amber-400/20 text-amber-200 border border-amber-300'
                 };
             }
             if (pct >= 60) {
@@ -589,9 +589,9 @@
                     totalRange: '300 – 349',
                     part1Range: '210 – 244',
                     part2Range: '90 – 104',
-                    bannerClass: 'bg-orange-200 border-orange-500 text-orange-950',
-                    iconClass: 'bg-orange-700 text-white',
-                    badgeClass: 'bg-orange-600/30 text-orange-200 border-2 border-orange-500'
+                    bannerClass: 'bg-orange-50 border-orange-200 text-orange-900',
+                    iconClass: 'bg-orange-500 text-white',
+                    badgeClass: 'bg-orange-400/20 text-orange-200 border border-orange-300'
                 };
             }
             return {
@@ -602,9 +602,9 @@
                 totalRange: '0 – 299',
                 part1Range: '0 – 209',
                 part2Range: '0 – 89',
-                bannerClass: 'bg-rose-200 border-rose-500 text-rose-950',
-                iconClass: 'bg-rose-800 text-white',
-                badgeClass: 'bg-rose-600/30 text-rose-200 border-2 border-rose-500'
+                bannerClass: 'bg-rose-50 border-rose-200 text-rose-900',
+                iconClass: 'bg-rose-600 text-white',
+                badgeClass: 'bg-rose-400/20 text-rose-200 border border-rose-300'
             };
         }
 
@@ -618,8 +618,8 @@
                     const isActive = lvlIdx === selectedLvl;
 
                     const activeClasses = isActive
-                        ? 'bg-emerald-800 text-white border-emerald-800 shadow-sm ring-2 ring-emerald-800/30'
-                        : 'bg-slate-200 text-slate-900 border-slate-400 hover:bg-slate-300';
+                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm ring-2 ring-emerald-600/20'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
 
                     return `
                         <button type="button"
@@ -633,9 +633,9 @@
                 }).join('');
 
                 return `
-                    <div class="rounded-2xl border border-slate-400 p-3 sm:p-3.5 space-y-2.5 bg-white">
+                    <div class="rounded-2xl border border-slate-200 p-3 sm:p-3.5 space-y-2.5 bg-white">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                            <span class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
                                 ${q.label}
                             </span>
                         </div>
@@ -669,7 +669,7 @@
 
             const grade = getGradeMeta(totalPct);
             const banner = document.getElementById('statusBanner');
-            banner.className = `rounded-2xl border-2 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 transition-colors ${grade.bannerClass}`;
+            banner.className = `rounded-2xl border p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 transition-colors ${grade.bannerClass}`;
             document.getElementById('statusIconWrap').className = `w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${grade.iconClass}`;
             document.getElementById('statusTitle').textContent = grade.title;
             document.getElementById('statusDesc').textContent = `${grade.desc} • คะแนนรวมปัจจุบัน ${total} คะแนน (${totalPct.toFixed(2)}%)`;
@@ -700,16 +700,16 @@
             document.getElementById('totalDiv5Badge').textContent = `ผลการประเมิน -> : ${formatDiv5(total)}`;
             document.getElementById('totalTargetDiv5').textContent = `เป้า ÷ 5: ${formatDiv5(targetTotal)}`;
 
-            // ไฮไลท์ตารางประเมินค่า
+            // ไฮไลท์ตารางประเมินค่า (ลดลง 2 ระดับ)
             document.querySelectorAll('.grade-row').forEach((row) => {
-                row.classList.remove('bg-emerald-200', 'bg-blue-200', 'bg-amber-200', 'bg-orange-200', 'bg-rose-200', 'ring-2', 'ring-inset', 'ring-emerald-600', 'ring-blue-600', 'ring-amber-600', 'ring-orange-600', 'ring-rose-600');
+                row.classList.remove('bg-emerald-50', 'bg-blue-50', 'bg-amber-50', 'bg-orange-50', 'bg-rose-50', 'ring-2', 'ring-inset', 'ring-emerald-400', 'ring-blue-400', 'ring-amber-400', 'ring-orange-400', 'ring-rose-400');
             });
             const activeRowMap = {
-                excellent: ['bg-emerald-200', 'ring-2', 'ring-inset', 'ring-emerald-600'],
-                verygood: ['bg-blue-200', 'ring-2', 'ring-inset', 'ring-blue-600'],
-                good: ['bg-amber-200', 'ring-2', 'ring-inset', 'ring-amber-600'],
-                fair: ['bg-orange-200', 'ring-2', 'ring-inset', 'ring-orange-600'],
-                below: ['bg-rose-200', 'ring-2', 'ring-inset', 'ring-rose-600']
+                excellent: ['bg-emerald-50', 'ring-2', 'ring-inset', 'ring-emerald-400'],
+                verygood: ['bg-blue-50', 'ring-2', 'ring-inset', 'ring-blue-400'],
+                good: ['bg-amber-50', 'ring-2', 'ring-inset', 'ring-amber-400'],
+                fair: ['bg-orange-50', 'ring-2', 'ring-inset', 'ring-orange-400'],
+                below: ['bg-rose-50', 'ring-2', 'ring-inset', 'ring-rose-400']
             };
             const activeRow = document.getElementById(`gradeRow-${grade.id}`);
             if (activeRow) {
@@ -774,7 +774,7 @@
         renderAll();
     </script>
 
-    <!-- ================= FOOTER (ใช้ Tailwind CSS ทั้งหมด) ================= -->
+    <!-- ================= FOOTER (คงเดิม) ================= -->
     <footer class="app-footer max-w-7xl mx-auto">
         <div class="py-6 sm:py-8 px-4 sm:px-6 text-center">
             <div class="mb-3 flex flex-col items-center">
@@ -815,4 +815,4 @@
     <!-- ================= END FOOTER ================= -->
 </body>
 </html>
-```[cite: 4]
+```[cite: 5]
